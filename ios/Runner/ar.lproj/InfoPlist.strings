@@ -1,0 +1,5 @@
+/* Arabic localizations for Info.plist permission prompts and app name. */
+"NSCameraUsageDescription" = "يحتاج Docment إلى إذن الكاميرا لتصوير الإيصالات ومسح المستندات.";
+"NSPhotoLibraryUsageDescription" = "يحتاج Docment إلى الوصول إلى مكتبة الصور لاختيار الصور المراد مسحها.";
+"NSPhotoLibraryAddUsageDescription" = "يحتاج Docment إلى إذن لحفظ المستندات والصور المصدّرة في مكتبة الصور.";
+"CFBundleDisplayName" = "Docment";

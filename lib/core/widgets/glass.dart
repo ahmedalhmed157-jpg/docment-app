@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+
+/// A plain, opaque page background. The frosted look is deliberately limited
+/// to the bottom navigation bar to keep the app light on low-end devices.
+class GlassBackground extends StatelessWidget {
+  final Widget child;
+
+  const GlassBackground({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(color: context.colors.background, child: child);
+  }
+}
+
+/// A flat surface card. Kept under the old name so callers do not need changing.
+class GlassPanel extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? margin;
+  final Gradient? gradient;
+  final Color? color;
+  final Border? border;
+  final VoidCallback? onTap;
+  final double radius;
+
+  const GlassPanel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.margin,
+    this.gradient,
+    this.color,
+    this.border,
+    this.onTap,
+    this.radius = 20,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final radiusValue = BorderRadius.circular(radius);
+    final surface = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color ?? (gradient == null ? colors.surfaceElevated : null),
+        gradient: gradient,
+        borderRadius: radiusValue,
+        border: border ?? Border.all(color: colors.border, width: 1.4),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.10),
+            blurRadius: 0,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: child,
+    );
+
+    final content = onTap == null
+        ? surface
+        : Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: radiusValue,
+              child: surface,
+            ),
+          );
+
+    return margin == null ? content : Padding(padding: margin!, child: content);
+  }
+}
+
+/// A regular app bar. The frosted treatment is reserved for the bottom bar.
+class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final Widget? title;
+  final Widget? leading;
+  final List<Widget>? actions;
+  final bool automaticallyImplyLeading;
+  final bool centerTitle;
+  final PreferredSizeWidget? bottom;
+
+  const GlassAppBar({
+    super.key,
+    this.title,
+    this.leading,
+    this.actions,
+    this.automaticallyImplyLeading = true,
+    this.centerTitle = true,
+    this.bottom,
+  });
+
+  @override
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      title: title,
+      leading: leading,
+      actions: actions,
+      automaticallyImplyLeading: automaticallyImplyLeading,
+      centerTitle: centerTitle,
+      backgroundColor: context.colors.surface,
+      foregroundColor: context.colors.textPrimary,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+      bottom: bottom,
+    );
+  }
+}
+
+/// A solid dialog frame. Its child provides the dialog content.
+class GlassDialogFrame extends StatelessWidget {
+  final Widget child;
+
+  const GlassDialogFrame({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: context.colors.surfaceElevated,
+      surfaceTintColor: Colors.transparent,
+      elevation: 4,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: ClipRRect(borderRadius: BorderRadius.circular(24), child: child),
+    );
+  }
+}
+
+/// A solid bottom sheet frame.
+class GlassSheetFrame extends StatelessWidget {
+  final Widget child;
+
+  const GlassSheetFrame({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colors.surfaceElevated,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        border: Border(top: BorderSide(color: context.colors.border)),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A dialog with a standard title / content / actions layout.
+class GlassDialog extends StatelessWidget {
+  final Widget? title;
+  final Widget? content;
+  final List<Widget> actions;
+
+  const GlassDialog({
+    super.key,
+    this.title,
+    this.content,
+    this.actions = const <Widget>[],
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return GlassDialogFrame(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(22, 20, 22, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (title != null)
+              DefaultTextStyle.merge(
+                style: TextStyle(
+                  color: colors.textPrimary,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+                child: title!,
+              ),
+            if (content != null) ...[
+              const SizedBox(height: 14),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: DefaultTextStyle.merge(
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 13.5,
+                      height: 1.5,
+                    ),
+                    child: content!,
+                  ),
+                ),
+              ),
+            ],
+            if (actions.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                spacing: 8,
+                children: actions,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Future<T?> showGlassDialog<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+}) {
+  return showDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    barrierColor: Colors.black.withValues(alpha: 0.42),
+    builder: builder,
+  );
+}
+
+Future<T?> showGlassModalBottomSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool isScrollControlled = false,
+  bool showDragHandle = false,
+}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: isScrollControlled,
+    showDragHandle: showDragHandle,
+    backgroundColor: context.colors.surfaceElevated,
+    barrierColor: Colors.black.withValues(alpha: 0.38),
+    builder: (context) => GlassSheetFrame(child: builder(context)),
+  );
+}

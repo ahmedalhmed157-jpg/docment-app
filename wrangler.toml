@@ -1,0 +1,16 @@
+name = "docment-ocr-proxy"
+main = "proxy/worker.js"
+compatibility_date = "2026-11-19"
+
+# The Gemini key is a secret, never committed:
+#   npx wrangler secret put GEMINI_API_KEY
+#
+# Optional browser origin restriction. Leave unset to reflect any Origin
+# (fine for local/academic use). Set it to your Web/Pages URL in production:
+#
+# [vars]
+# ALLOWED_ORIGIN = "https://your-site.pages.dev"
+# ALLOW_LOCAL_DEV = "true"
+[vars]
+ALLOWED_ORIGIN = "https://docment-app-3k6.pages.dev,https://docment-app.pages.dev,https://*.docment-app-3k6.pages.dev,https://*.docment-app.pages.dev"
+ALLOW_LOCAL_DEV = "true"

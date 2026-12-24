@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark brand backdrop (matches the Flutter splash gradient) -->
+    <color name="launch_background">#FF050914</color>
+    <!-- App dark-theme background/surface -->
+    <color name="normal_background">#FF000000</color>
+</resources>
