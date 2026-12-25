@@ -5,7 +5,7 @@ import 'package:ocr_app/core/theme/app_theme.dart';
 import 'package:ocr_app/features/shell/presentation/widgets/floating_nav_bar.dart';
 
 void main() {
-  testWidgets('Glass navigation bar renders every tab without overflow', (
+  testWidgets('Lightweight nav renders every tab without overflow', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 2340);
@@ -33,7 +33,7 @@ void main() {
       ),
     );
 
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(find.byType(BackdropFilter), findsNothing);
     for (final label in ['الماسح', 'المكتبة', 'السجل', 'الحساب']) {
       expect(find.text(label), findsOneWidget);
     }

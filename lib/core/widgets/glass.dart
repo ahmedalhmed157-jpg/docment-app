@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// A plain, opaque page background. The frosted look is deliberately limited
-/// to the bottom navigation bar to keep the app light on low-end devices.
+/// A simple page background. Glass-like surfaces use static translucency and
+/// fine borders so rendering stays smooth on low-end devices.
 class GlassBackground extends StatelessWidget {
   final Widget child;
 
@@ -15,7 +15,8 @@ class GlassBackground extends StatelessWidget {
   }
 }
 
-/// A flat surface card. Kept under the old name so callers do not need changing.
+/// A lightweight glass-style surface. It uses colour, tint and a fine border;
+/// no backdrop blur or expensive compositing is performed.
 class GlassPanel extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -45,17 +46,16 @@ class GlassPanel extends StatelessWidget {
     final surface = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? (gradient == null ? colors.surfaceElevated : null),
+        color:
+            color ??
+            (gradient == null
+                ? colors.surfaceElevated.withValues(alpha: 0.96)
+                : null),
         gradient: gradient,
         borderRadius: radiusValue,
-        border: border ?? Border.all(color: colors.border, width: 1.4),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 0,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border:
+            border ??
+            Border.all(color: colors.border.withValues(alpha: 0.92), width: 1),
       ),
       child: child,
     );
@@ -75,7 +75,7 @@ class GlassPanel extends StatelessWidget {
   }
 }
 
-/// A regular app bar. The frosted treatment is reserved for the bottom bar.
+/// A regular app bar that follows the active theme.
 class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
   final Widget? leading;

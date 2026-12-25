@@ -542,6 +542,19 @@ class _ScanPageState extends State<ScanPage> {
                       const SizedBox(height: 14),
                       SurfaceCard(
                         padding: const EdgeInsets.all(16),
+                        gradient: LinearGradient(
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
+                          colors: [
+                            colors.primary.withValues(alpha: 0.10),
+                            colors.secondary.withValues(alpha: 0.06),
+                            colors.surfaceElevated,
+                          ],
+                        ),
+                        border: Border.all(
+                          color: colors.primary.withValues(alpha: 0.22),
+                          width: 1,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -1099,7 +1112,8 @@ class _OcrLoadingOverlayState extends State<_OcrLoadingOverlay>
                   builder: (context, _) {
                     final t = _controller.value;
                     final angle = t * 2 * math.pi;
-                    // A searching loop around the paper (like scouting).
+                    // A gentle orbit keeps the scan indicator active without
+                    // an expensive blur or heavy visual effect.
                     final dx = 62 * math.sin(angle) + 8 * math.sin(angle * 2.4);
                     final dy = 48 * math.cos(angle * 0.95) - 8;
                     final tilt = -0.22 + 0.10 * math.sin(angle * 1.7);
@@ -1121,11 +1135,33 @@ class _OcrLoadingOverlayState extends State<_OcrLoadingOverlay>
                               ),
                             ],
                           ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
-                              'assets/images/ocr_loading.jpg',
-                              fit: BoxFit.cover,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: colors.surfaceElevated,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.description_rounded,
+                                  size: 58,
+                                  color: colors.primary,
+                                ),
+                                const SizedBox(height: 8),
+                                for (final width in <double>[54, 42, 48])
+                                  Container(
+                                    width: width,
+                                    height: 4,
+                                    margin: const EdgeInsets.only(bottom: 5),
+                                    decoration: BoxDecoration(
+                                      color: colors.textSecondary.withValues(
+                                        alpha: 0.55,
+                                      ),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
@@ -1133,7 +1169,7 @@ class _OcrLoadingOverlayState extends State<_OcrLoadingOverlay>
                           offset: Offset(dx, dy + bob),
                           child: Transform.rotate(
                             angle: tilt,
-                            child: const _GameMagnifier(size: 86),
+                            child: const _DocumentMagnifier(size: 86),
                           ),
                         ),
                       ],
@@ -1159,137 +1195,53 @@ class _OcrLoadingOverlayState extends State<_OcrLoadingOverlay>
   }
 }
 
-class _GameMagnifier extends StatelessWidget {
+class _DocumentMagnifier extends StatelessWidget {
   final double size;
-  const _GameMagnifier({required this.size});
+
+  const _DocumentMagnifier({required this.size});
 
   @override
   Widget build(BuildContext context) {
-    final ring = size;
-    final lens = size * 0.64;
+    final colors = context.colors;
+    final lensSize = size * 0.76;
+
     return SizedBox(
-      width: ring + (size * 0.30),
-      height: ring + (size * 0.42),
+      width: size * 1.12,
+      height: size * 1.18,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Handle
           Positioned(
-            left: ring * 0.56,
-            top: ring * 0.62,
+            left: lensSize * 0.64,
+            top: lensSize * 0.62,
             child: Transform.rotate(
-              angle: 0.78,
+              angle: math.pi / 4,
               child: Container(
-                width: size * 0.30,
-                height: size * 0.56,
+                width: size * 0.18,
+                height: size * 0.43,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFFC98B45), Color(0xFF8A4E1D)],
-                  ),
-                  border: Border.all(color: const Color(0xFF6B3712), width: 2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.25),
-                      blurRadius: 0,
-                      offset: const Offset(2, 3),
-                    ),
-                  ],
-                ),
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    margin: const EdgeInsets.only(top: 4),
-                    width: size * 0.18,
-                    height: size * 0.11,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE7C27A),
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: const Color(0xFF9A6A22)),
-                    ),
-                  ),
+                  color: colors.secondary,
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: colors.surface, width: 2),
                 ),
               ),
             ),
           ),
-          // Outer gold ring
           Positioned(
             left: 0,
             top: 0,
             child: Container(
-              width: ring,
-              height: ring,
+              width: lensSize,
+              height: lensSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFFFE07A),
-                    Color(0xFFD89A1F),
-                    Color(0xFF9E6512),
-                  ],
-                ),
-                border: Border.all(color: const Color(0xFF7A4A0E), width: 2.5),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.28),
-                    blurRadius: 0,
-                    offset: const Offset(3, 4),
-                  ),
-                ],
+                color: colors.primary.withValues(alpha: 0.14),
+                border: Border.all(color: colors.primary, width: 5),
               ),
-              child: Center(
-                child: Container(
-                  width: lens,
-                  height: lens,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color(0xFFBFEFFF),
-                        Color(0xFF6CCBFF),
-                        Color(0xFF3D8FE8),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: const Color(0xFFD8F6FF),
-                      width: 2,
-                    ),
-                  ),
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        left: lens * 0.16,
-                        top: lens * 0.14,
-                        child: Container(
-                          width: lens * 0.34,
-                          height: lens * 0.20,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.75),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: lens * 0.18,
-                        bottom: lens * 0.18,
-                        child: Container(
-                          width: lens * 0.12,
-                          height: lens * 0.12,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.55),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              child: Icon(
+                Icons.search_rounded,
+                size: lensSize * 0.58,
+                color: colors.primary,
               ),
             ),
           ),

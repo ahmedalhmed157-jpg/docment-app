@@ -67,7 +67,7 @@ class AppConfig {
   /// Public web/app download page. Used by the in-app "download app" button.
   static const String appDownloadUrl = String.fromEnvironment(
     'APP_DOWNLOAD_URL',
-    defaultValue: 'https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.0.8/app-release.apk',
+    defaultValue: 'https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.0.9/app-release.apk',
   );
 
   /// JSON manifest used for update checks.
@@ -77,7 +77,7 @@ class AppConfig {
     defaultValue: 'https://docment-app-3k6.pages.dev/update.json',
   );
 
-  static const String appVersion = '1.0.8';
-  static const int appBuildNumber = 9;
+  static const String appVersion = '1.0.9';
+  static const int appBuildNumber = 10;
   static const String androidPackageName = 'com.ahmed.docment';
 }

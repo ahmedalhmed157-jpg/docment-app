@@ -249,16 +249,8 @@ class GradientIcon extends StatelessWidget {
           colors: [start.withValues(alpha: 0.2), end.withValues(alpha: 0.1)],
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: isDark ? 0.16 : 0.8),
+          color: colors.border.withValues(alpha: isDark ? 0.95 : 0.85),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: start.withValues(alpha: isDark ? 0.16 : 0.1),
-            blurRadius: 16,
-            spreadRadius: -4,
-            offset: const Offset(0, 6),
-          ),
-        ],
       ),
       child: Icon(icon, size: iconSize, color: start),
     );
@@ -522,27 +514,22 @@ class AppSnack {
     SnackBarAction? action,
   }) {
     final colors = context.colors;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: error
-              ? colors.danger
-              : (dark ? colors.surfaceElevated : const Color(0xFF262626)),
+          backgroundColor: error ? colors.danger : colors.surfaceElevated,
           behavior: SnackBarBehavior.floating,
           showCloseIcon: true,
-          closeIconColor: dark && !error
-              ? colors.textSecondary
-              : Colors.white70,
+          closeIconColor: error ? Colors.white70 : colors.textSecondary,
           action: action,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: BorderSide(
               color: error
                   ? Colors.white.withValues(alpha: 0.2)
-                  : Colors.white.withValues(alpha: 0.12),
+                  : colors.border,
             ),
           ),
         ),

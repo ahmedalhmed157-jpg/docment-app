@@ -30,34 +30,34 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.border,
   });
 
-  // Playful game-like dark palette.
+  // Deep navy surfaces with calm cyan and violet accents.
   static const AppColors dark = AppColors(
-    background: Color(0xFF1A1338),
-    surface: Color(0xFF241B4B),
-    surfaceElevated: Color(0xFF332A63),
-    primary: Color(0xFFFFC83D),
-    secondary: Color(0xFF58D3FF),
-    success: Color(0xFF67E08A),
-    warning: Color(0xFFFF9F43),
-    danger: Color(0xFFFF6B7A),
-    textPrimary: Color(0xFFFFF7E6),
-    textSecondary: Color(0xFFD4CBEF),
-    border: Color(0xFF5B4E8F),
+    background: Color(0xFF0B1220),
+    surface: Color(0xFF111C2E),
+    surfaceElevated: Color(0xFF17263B),
+    primary: Color(0xFF55C4F2),
+    secondary: Color(0xFF9A8AF2),
+    success: Color(0xFF52C99A),
+    warning: Color(0xFFF2B968),
+    danger: Color(0xFFF0788B),
+    textPrimary: Color(0xFFF2F6FC),
+    textSecondary: Color(0xFFA8B5C9),
+    border: Color(0xFF2A3B53),
   );
 
-  // Playful game-like light palette.
+  // Soft blue-grey canvas and clean white cards for the light theme.
   static const AppColors light = AppColors(
-    background: Color(0xFFFFF6DC),
-    surface: Color(0xFFFFFBEE),
-    surfaceElevated: Color(0xFFFFEFC2),
-    primary: Color(0xFFF4A900),
-    secondary: Color(0xFF2FA8FF),
-    success: Color(0xFF35C46A),
-    warning: Color(0xFFFF8A3D),
-    danger: Color(0xFFE85D6F),
-    textPrimary: Color(0xFF3D2A14),
-    textSecondary: Color(0xFF7A654A),
-    border: Color(0xFFECCB7A),
+    background: Color(0xFFEEF3FA),
+    surface: Color(0xFFFFFFFF),
+    surfaceElevated: Color(0xFFF8FAFE),
+    primary: Color(0xFF1476AD),
+    secondary: Color(0xFF735CC8),
+    success: Color(0xFF238D68),
+    warning: Color(0xFFB97924),
+    danger: Color(0xFFD65B70),
+    textPrimary: Color(0xFF1A2A42),
+    textSecondary: Color(0xFF66758D),
+    border: Color(0xFFDCE5F0),
   );
 
   @override
@@ -121,8 +121,8 @@ class AppTheme {
   static const String appFontFamily = 'IBMPlexSansArabic';
 
   // Kept as constants for places that need a colour before a context exists.
-  static const Color primary = Color(0xFFFFC83D);
-  static const Color background = Color(0xFF1A1338);
+  static const Color primary = Color(0xFF55C4F2);
+  static const Color background = Color(0xFF0B1220);
 
   static ThemeData get darkTheme => _build(Brightness.dark, AppColors.dark);
   static ThemeData get lightTheme => _build(Brightness.light, AppColors.light);
@@ -134,9 +134,7 @@ class AppTheme {
       brightness: brightness,
       surface: colors.surface,
     );
-    final onPrimary = isDark
-        ? const Color(0xFF3A2600)
-        : const Color(0xFF3A2600);
+    final onPrimary = isDark ? const Color(0xFF082236) : Colors.white;
 
     final baseTextTheme =
         Typography.material2021(
@@ -161,8 +159,22 @@ class AppTheme {
         primary: colors.primary,
         onPrimary: onPrimary,
         secondary: colors.secondary,
-        onSecondary: isDark ? const Color(0xFF08263A) : Colors.white,
+        onSecondary: isDark ? const Color(0xFF151B32) : Colors.white,
+        secondaryContainer: isDark
+            ? const Color(0xFF302B52)
+            : const Color(0xFFECE8FC),
+        onSecondaryContainer: isDark
+            ? const Color(0xFFE6E1FF)
+            : const Color(0xFF463A78),
+        primaryContainer: isDark
+            ? const Color(0xFF18384B)
+            : const Color(0xFFDCEFF9),
+        onPrimaryContainer: isDark
+            ? const Color(0xFFD7F3FF)
+            : const Color(0xFF0B4263),
         surface: colors.surface,
+        onSurfaceVariant: colors.textSecondary,
+        surfaceTint: Colors.transparent,
         onSurface: colors.textPrimary,
         error: colors.danger,
         onError: Colors.white,
@@ -208,7 +220,7 @@ class AppTheme {
         margin: const EdgeInsets.all(8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: colors.border, width: 1.4),
+          side: BorderSide(color: colors.border, width: 1),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -216,8 +228,8 @@ class AppTheme {
           backgroundColor: colors.primary,
           foregroundColor: onPrimary,
           minimumSize: const Size(0, 50),
-          elevation: 3,
-          shadowColor: colors.primary.withValues(alpha: 0.35),
+          elevation: 0,
+          shadowColor: Colors.transparent,
           shape: rounded,
           textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
         ),
@@ -227,8 +239,8 @@ class AppTheme {
           backgroundColor: colors.primary,
           foregroundColor: onPrimary,
           minimumSize: const Size(0, 50),
-          elevation: 2,
-          shadowColor: colors.primary.withValues(alpha: 0.35),
+          elevation: 0,
+          shadowColor: Colors.transparent,
           shape: rounded,
           textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
         ),
@@ -237,7 +249,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: colors.textPrimary,
           backgroundColor: colors.surfaceElevated,
-          side: BorderSide(color: colors.border, width: 1.4),
+          side: BorderSide(color: colors.border, width: 1),
           minimumSize: const Size(0, 48),
           shape: rounded,
           textStyle: const TextStyle(fontWeight: FontWeight.w700),

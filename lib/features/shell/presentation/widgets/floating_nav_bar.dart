@@ -1,13 +1,10 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
 
-/// A detached bottom bar with four equal destinations. The scanner is the
-/// first tab and the app's home page. It is the only surface that still uses a
-/// restrained backdrop blur.
+/// A compact, low-cost navigation surface. The glass effect comes from a
+/// lightly tinted surface and a fine border instead of backdrop filtering.
 class FloatingNavBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelected;
@@ -21,86 +18,55 @@ class FloatingNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgTop = isDark ? const Color(0xFF3A2E6E) : const Color(0xFFFFE38A);
-    final bgBottom = isDark ? const Color(0xFF2A2157) : const Color(0xFFFFC95C);
-    final borderColor = isDark
-        ? const Color(0xFF7A6BC0)
-        : const Color(0xFFE3A93A);
+    final colors = context.colors;
 
     return SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
         child: Container(
-          height: 72,
+          height: 70,
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.08),
-                blurRadius: 24,
-                spreadRadius: -4,
-                offset: const Offset(0, 10),
+            color: colors.surface.withValues(alpha: 0.96),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: colors.border, width: 1),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.document_scanner_rounded,
+                  label: strings.scan,
+                  selected: index == 0,
+                  onTap: () => onSelected(0),
+                ),
+              ),
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.collections_bookmark_rounded,
+                  label: strings.library,
+                  selected: index == 1,
+                  onTap: () => onSelected(1),
+                ),
+              ),
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.history_rounded,
+                  label: strings.history,
+                  selected: index == 2,
+                  onTap: () => onSelected(2),
+                ),
+              ),
+              Expanded(
+                child: _NavItem(
+                  icon: Icons.person_rounded,
+                  label: strings.account,
+                  selected: index == 3,
+                  onTap: () => onSelected(3),
+                ),
               ),
             ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      bgTop.withValues(alpha: 0.88),
-                      bgBottom.withValues(alpha: 0.88),
-                    ],
-                  ),
-                  border: Border.all(color: borderColor, width: 1.6),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _NavItem(
-                        icon: Icons.document_scanner_rounded,
-                        label: strings.scan,
-                        selected: index == 0,
-                        onTap: () => onSelected(0),
-                      ),
-                    ),
-                    Expanded(
-                      child: _NavItem(
-                        icon: Icons.collections_bookmark_rounded,
-                        label: strings.library,
-                        selected: index == 1,
-                        onTap: () => onSelected(1),
-                      ),
-                    ),
-                    Expanded(
-                      child: _NavItem(
-                        icon: Icons.history_rounded,
-                        label: strings.history,
-                        selected: index == 2,
-                        onTap: () => onSelected(2),
-                      ),
-                    ),
-                    Expanded(
-                      child: _NavItem(
-                        icon: Icons.person_rounded,
-                        label: strings.account,
-                        selected: index == 3,
-                        onTap: () => onSelected(3),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ),
         ),
       ),
@@ -128,6 +94,7 @@ class _NavItem extends StatelessWidget {
     final labelSize = MediaQuery.textScalerOf(context)
         .scale(9)
         .clamp(9.0, 12.0);
+
     return Semantics(
       button: true,
       selected: selected,
@@ -136,20 +103,20 @@ class _NavItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 160),
           curve: Curves.easeOut,
-          margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+          margin: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
           decoration: BoxDecoration(
             color: selected
-                ? colors.primary.withValues(alpha: 0.18)
+                ? colors.primary.withValues(alpha: 0.13)
                 : Colors.transparent,
+            borderRadius: BorderRadius.circular(15),
             border: selected
                 ? Border.all(
-                    color: colors.primary.withValues(alpha: 0.45),
-                    width: 1.2,
+                    color: colors.primary.withValues(alpha: 0.24),
+                    width: 1,
                   )
                 : null,
-            borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -170,10 +137,7 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-/// Nav labels are kept on a single line inside a fixed-height bar. The size is
-/// already computed from (and clamped against) the device text scaler, so the
-/// label renders with scaling disabled to prevent Flutter applying the scaler a
-/// second time and overflowing the bar at large accessibility sizes.
+/// Keep labels on one line while respecting accessibility text scaling.
 class _NavLabel extends StatelessWidget {
   final String label;
   final double size;

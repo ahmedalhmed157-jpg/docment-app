@@ -77,17 +77,14 @@ class _SplashScreenState extends State<SplashScreen>
     final colors = context.colors;
     final strings = context.strings;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final backdrop = isDark
-        ? const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF2D1E63), Color(0xFF4A2F8F), Color(0xFF1A1338)],
-          )
-        : const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF2B8), Color(0xFFFFD86B), Color(0xFFFFB84D)],
-          );
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
+    final backdrop = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: isDark
+          ? <Color>[colors.surface, colors.background, colors.background]
+          : <Color>[Colors.white, colors.background, colors.surface],
+    );
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -105,7 +102,7 @@ class _SplashScreenState extends State<SplashScreen>
                 right: -20,
                 child: _Bubble(
                   size: 140,
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: colors.primary.withValues(alpha: isDark ? 0.09 : 0.07),
                 ),
               ),
               Positioned(
@@ -113,7 +110,9 @@ class _SplashScreenState extends State<SplashScreen>
                 left: -30,
                 child: _Bubble(
                   size: 110,
-                  color: Colors.white.withValues(alpha: 0.10),
+                  color: colors.secondary.withValues(
+                    alpha: isDark ? 0.08 : 0.06,
+                  ),
                 ),
               ),
               Positioned(
@@ -121,7 +120,9 @@ class _SplashScreenState extends State<SplashScreen>
                 right: 20,
                 child: _Bubble(
                   size: 90,
-                  color: Colors.white.withValues(alpha: 0.10),
+                  color: colors.secondary.withValues(
+                    alpha: isDark ? 0.08 : 0.06,
+                  ),
                 ),
               ),
               Positioned.fill(
@@ -162,9 +163,9 @@ class _SplashScreenState extends State<SplashScreen>
                                   boxShadow: [
                                     BoxShadow(
                                       color: colors.primary.withValues(
-                                        alpha: 0.55,
+                                        alpha: 0.22,
                                       ),
-                                      blurRadius: 12,
+                                      blurRadius: 4,
                                     ),
                                   ],
                                 ),
@@ -225,18 +226,14 @@ class _SplashScreenState extends State<SplashScreen>
                                       children: [
                                         Icon(
                                           Icons.auto_awesome_rounded,
-                                          color:
-                                              colors.textPrimary ==
-                                                  const Color(0xFFFFF7E6)
-                                              ? const Color(0xFF3A2600)
-                                              : const Color(0xFF3A2600),
+                                          color: onPrimary,
                                           size: 24,
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
                                           'OCR',
-                                          style: const TextStyle(
-                                            color: Color(0xFF3A2600),
+                                          style: TextStyle(
+                                            color: onPrimary,
                                             fontSize: 30,
                                             fontWeight: FontWeight.w900,
                                             letterSpacing: 3,

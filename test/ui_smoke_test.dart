@@ -68,8 +68,8 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       find.byType(BackdropFilter),
-      findsOneWidget,
-      reason: 'Only the bottom navigation bar keeps the frosted-glass blur.',
+      findsNothing,
+      reason: 'The lightweight theme must not use backdrop blur.',
     );
 
     for (final label in ['المكتبة', 'الماسح', 'السجل', 'الحساب']) {
