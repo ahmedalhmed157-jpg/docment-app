@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Rotates the brand word between DocumentApp and SCAN with a soft cross-fade
-/// and scale between words.
+import '../theme/app_theme.dart';
+
+/// Rotates the brand word between DocumentApp and SCAN with a left-to-right
+/// wipe: the outgoing word is wiped away as the incoming word is revealed.
 class CyclingBrandWord extends StatefulWidget {
   final TextStyle? style;
   final Duration interval;
@@ -20,46 +23,133 @@ class CyclingBrandWord extends StatefulWidget {
   State<CyclingBrandWord> createState() => _CyclingBrandWordState();
 }
 
-class _CyclingBrandWordState extends State<CyclingBrandWord> {
+class _CyclingBrandWordState extends State<CyclingBrandWord>
+    with SingleTickerProviderStateMixin {
   Timer? _timer;
+  late final AnimationController _controller;
   int _index = 0;
+  int _previousIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(widget.interval, (_) {
-      if (!mounted) return;
-      setState(() => _index = (_index + 1) % widget.words.length);
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 460),
+    );
+    _timer = Timer.periodic(widget.interval, (_) => _advance());
+  }
+
+  void _advance() {
+    if (!mounted || widget.words.length < 2) return;
+    setState(() {
+      _previousIndex = _index;
+      _index = (_index + 1) % widget.words.length;
     });
+    _controller
+      ..stop()
+      ..forward(from: 0);
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 420),
-      transitionBuilder: (child, animation) {
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.9, end: 1).animate(animation),
-            child: child,
-          ),
-        );
-      },
+    final effectiveStyle =
+        widget.style ??
+        Theme.of(context).textTheme.titleMedium ??
+        const TextStyle();
+    final maxWidth = _maxWordWidth(widget.words, effectiveStyle);
+    final height = (effectiveStyle.fontSize ?? 16) * 1.6;
+
+    Widget word(String text) => Align(
+      alignment: Alignment.centerLeft,
       child: Text(
-        widget.words[_index],
-        key: ValueKey<int>(_index),
+        text,
         textDirection: TextDirection.ltr,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: widget.style,
+        style: effectiveStyle,
       ),
     );
+
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final progress = Curves.easeInOutCubic.transform(_controller.value);
+        final isWiping = progress > 0 && progress < 1;
+        final colors = context.colors;
+
+        return SizedBox(
+          width: maxWidth,
+          height: height,
+          child: Stack(
+            children: [
+              if (isWiping) ...[
+                ClipRect(
+                  clipper: _WipeClipper(progress: progress, incoming: false),
+                  child: word(widget.words[_previousIndex]),
+                ),
+                ClipRect(
+                  clipper: _WipeClipper(progress: progress, incoming: true),
+                  child: word(widget.words[_index]),
+                ),
+                Positioned(
+                  left: progress * maxWidth - 1.5,
+                  top: height * 0.15,
+                  bottom: height * 0.15,
+                  width: 3,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.primary,
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  ),
+                ),
+              ] else
+                word(widget.words[_index]),
+            ],
+          ),
+        );
+      },
+    );
   }
+
+  static double _maxWordWidth(List<String> words, TextStyle style) {
+    var max = 0.0;
+    for (final text in words) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      max = math.max(max, painter.width);
+      painter.dispose();
+    }
+    return max;
+  }
+}
+
+class _WipeClipper extends CustomClipper<Rect> {
+  final double progress;
+  final bool incoming;
+
+  const _WipeClipper({required this.progress, required this.incoming});
+
+  @override
+  Rect getClip(Size size) {
+    final edge = progress * size.width;
+    return incoming
+        ? Rect.fromLTWH(0, 0, edge, size.height)
+        : Rect.fromLTWH(edge, 0, size.width - edge, size.height);
+  }
+
+  @override
+  bool shouldReclip(covariant _WipeClipper oldClipper) =>
+      oldClipper.progress != progress || oldClipper.incoming != incoming;
 }

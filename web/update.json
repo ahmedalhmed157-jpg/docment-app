@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "build": 12,
-  "url": "https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.1.1/app-release.apk",
-  "notes": "إزالة كلمة OCR من شاشة البداية والصفحة الرئيسية مع الحفاظ على الثيم الجديد."
+  "version": "1.1.2",
+  "build": 13,
+  "url": "https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.1.2/app-release.apk",
+  "notes": "أنميشن Wipe سلس عند التبديل بين اسم التطبيق و SCAN في الصفحة الرئيسية."
 }
