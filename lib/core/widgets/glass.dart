@@ -22,13 +22,13 @@ class GlassBackground extends StatelessWidget {
           colors: isDark
               ? <Color>[
                   colors.background,
-                  const Color(0xFF121D1B),
+                  const Color(0xFF1A0F3B),
                   colors.background,
                 ]
               : <Color>[
-                  const Color(0xFFF8FBFA),
+                  const Color(0xFFFDFAFF),
                   colors.background,
-                  const Color(0xFFEDF3F1),
+                  const Color(0xFFEFE4FE),
                 ],
         ),
       ),

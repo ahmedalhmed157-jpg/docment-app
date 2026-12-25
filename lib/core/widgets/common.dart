@@ -236,18 +236,27 @@ class GradientIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final start = colorsOverride?.first ?? colors.primary;
+    final start = colorsOverride?.first ?? colors.secondary;
+    final end = colorsOverride?.last ?? colors.primary;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * 0.32),
-        color: start.withValues(alpha: isDark ? 0.14 : 0.10),
-        border: Border.all(
-          color: start.withValues(alpha: isDark ? 0.28 : 0.18),
+        gradient: LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [start, end],
         ),
+        boxShadow: [
+          BoxShadow(
+            color: end.withValues(alpha: isDark ? 0.35 : 0.25),
+            blurRadius: size * 0.3,
+            offset: Offset(0, size * 0.1),
+          ),
+        ],
       ),
-      child: Icon(icon, size: iconSize, color: start),
+      child: Icon(icon, size: iconSize, color: Colors.white),
     );
   }
 }

@@ -539,180 +539,164 @@ class _ScanPageState extends State<ScanPage> {
                             ? colors.primary
                             : colors.warning,
                       ),
+                      const SizedBox(height: 20),
+                      // Hero: large circular scan button like the reference design.
+                      Center(
+                        child: FilledButton(
+                          onPressed: isOcrLoading
+                              ? null
+                              : (kIsWeb
+                                    ? _showReceiptSheet
+                                    : _showScannerSheet),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: Colors.white,
+                            padding: EdgeInsets.zero,
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            elevation: 0,
+                            shadowColor: Colors.transparent,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 148,
+                                height: 148,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: const SweepGradient(
+                                    startAngle: -math.pi / 2,
+                                    colors: [
+                                      Color(0xFFFF8A3D),
+                                      Color(0xFFEC4899),
+                                      Color(0xFF8B5CF6),
+                                      Color(0xFFEC4899),
+                                      Color(0xFFFF8A3D),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: colors.primary.withValues(
+                                        alpha: 0.40,
+                                      ),
+                                      blurRadius: 36,
+                                      spreadRadius: 4,
+                                    ),
+                                  ],
+                                ),
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.document_scanner_rounded,
+                                    size: 58,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    strings.scanAction,
+                                    style: TextStyle(
+                                      color: colors.textPrimary,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 2),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 24,
+                                    color: colors.textPrimary,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      // Quick actions: import an image or open the library.
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _QuickActionCard(
+                              icon: Icons.image_rounded,
+                              label: strings.importImage,
+                              onTap: isOcrLoading
+                                  ? null
+                                  : () => _runOcr(ImageSourceType.gallery),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _QuickActionCard(
+                              icon: Icons.folder_rounded,
+                              label: strings.myDocuments,
+                              onTap: () => widget.onNavigate(1),
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 14),
                       SurfaceCard(
-                        padding: const EdgeInsets.all(16),
-                        gradient: LinearGradient(
-                          begin: Alignment.topRight,
-                          end: Alignment.bottomLeft,
-                          colors: [
-                            colors.primary.withValues(alpha: 0.10),
-                            colors.secondary.withValues(alpha: 0.06),
-                            colors.surfaceElevated,
-                          ],
-                        ),
-                        border: Border.all(
-                          color: colors.primary.withValues(alpha: 0.22),
-                          width: 1,
-                        ),
+                        padding: const EdgeInsets.all(14),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Row(
-                              children: [
-                                GradientIcon(
-                                  icon: Icons.fit_screen_rounded,
-                                  size: 40,
-                                  iconSize: 20,
-                                ),
-                                const SizedBox(width: 11),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        strings.scanAction,
-                                        style: TextStyle(
-                                          color: colors.textPrimary,
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        kIsWeb
-                                            ? strings.scanWebUnavailable
-                                            : strings.scanActionHint,
-                                        style: TextStyle(
-                                          color: colors.textSecondary,
-                                          fontSize: 11.5,
-                                          height: 1.45,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
                             if (kIsWeb) ...[
                               InfoBanner(
                                 icon: Icons.info_outline_rounded,
                                 text: strings.scanWebUnavailable,
                                 color: colors.warning,
                               ),
-                              const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: FilledButton.icon(
-                                      onPressed:
-                                          widget.viewModel.state.isLoading
-                                          ? null
-                                          : _showReceiptSheet,
-                                      icon: const Icon(
-                                        Icons.receipt_long_rounded,
-                                        size: 19,
-                                      ),
-                                      label: Text(strings.receiptScannerAction),
-                                      style: FilledButton.styleFrom(
-                                        minimumSize: const Size(0, 52),
-                                        textStyle: const TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: FilledButton.tonalIcon(
-                                      onPressed:
-                                          widget.viewModel.state.isLoading
-                                          ? null
-                                          : _showOcrSheet,
-                                      icon: const Icon(
-                                        Icons.text_snippet_rounded,
-                                        size: 19,
-                                      ),
-                                      label: Text(strings.ocrSectionTitle),
-                                      style: FilledButton.styleFrom(
-                                        minimumSize: const Size(0, 52),
-                                        textStyle: const TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ] else ...[
-                              FilledButton.icon(
-                                onPressed: widget.viewModel.state.isLoading
-                                    ? null
-                                    : _showScannerSheet,
-                                icon: const Icon(
-                                  Icons.document_scanner_rounded,
-                                  size: 19,
-                                ),
-                                label: Text(strings.scanAction),
-                                style: FilledButton.styleFrom(
-                                  minimumSize: const Size.fromHeight(52),
-                                  textStyle: const TextStyle(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: FilledButton.tonalIcon(
-                                      onPressed:
-                                          widget.viewModel.state.isLoading
-                                          ? null
-                                          : _showReceiptSheet,
-                                      icon: const Icon(
-                                        Icons.receipt_long_rounded,
-                                        size: 19,
-                                      ),
-                                      label: Text(strings.receiptScannerAction),
-                                      style: FilledButton.styleFrom(
-                                        minimumSize: const Size(0, 50),
-                                        textStyle: const TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: OutlinedButton.icon(
-                                      onPressed:
-                                          widget.viewModel.state.isLoading
-                                          ? null
-                                          : _showOcrSheet,
-                                      icon: const Icon(
-                                        Icons.text_snippet_rounded,
-                                        size: 19,
-                                      ),
-                                      label: Text(strings.ocrSectionTitle),
-                                      style: OutlinedButton.styleFrom(
-                                        minimumSize: const Size(0, 50),
-                                        textStyle: const TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              const SizedBox(height: 12),
                             ],
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: FilledButton.tonalIcon(
+                                    onPressed: widget.viewModel.state.isLoading
+                                        ? null
+                                        : _showReceiptSheet,
+                                    icon: const Icon(
+                                      Icons.receipt_long_rounded,
+                                      size: 19,
+                                    ),
+                                    label: Text(strings.receiptScannerAction),
+                                    style: FilledButton.styleFrom(
+                                      minimumSize: const Size(0, 50),
+                                      textStyle: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: widget.viewModel.state.isLoading
+                                        ? null
+                                        : _showOcrSheet,
+                                    icon: const Icon(
+                                      Icons.text_snippet_rounded,
+                                      size: 19,
+                                    ),
+                                    label: Text(strings.ocrSectionTitle),
+                                    style: OutlinedButton.styleFrom(
+                                      minimumSize: const Size(0, 50),
+                                      textStyle: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
                       ),
@@ -1246,6 +1230,67 @@ class _DocumentMagnifier extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A compact shortcut card used on the scan home (import image / library).
+class _QuickActionCard extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  const _QuickActionCard({required this.icon, required this.label, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          decoration: BoxDecoration(
+            color: isDark ? colors.surfaceElevated : colors.surface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: colors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.05),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              GradientIcon(icon: icon, size: 40, iconSize: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colors.textSecondary,
+                size: 22,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

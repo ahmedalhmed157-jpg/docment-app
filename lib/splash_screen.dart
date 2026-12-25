@@ -78,14 +78,14 @@ class _SplashScreenState extends State<SplashScreen>
             end: Alignment.bottomCenter,
             colors: isDark
                 ? <Color>[
-                    const Color(0xFF142321),
+                    const Color(0xFF1F1245),
                     colors.background,
-                    const Color(0xFF0D1514),
+                    const Color(0xFF0F0722),
                   ]
                 : <Color>[
-                    const Color(0xFFFAFDFC),
+                    const Color(0xFFFDFAFF),
                     colors.background,
-                    const Color(0xFFEAF2EF),
+                    const Color(0xFFEFE4FE),
                   ],
           ),
         ),

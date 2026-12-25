@@ -97,7 +97,10 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final tone = selected ? colors.primary : colors.textSecondary;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tone = selected
+        ? Colors.white
+        : (isDark ? colors.textSecondary : colors.textSecondary);
     final labelSize = MediaQuery.textScalerOf(context)
         .scale(10)
         .clamp(9.0, 12.0);
@@ -110,19 +113,32 @@ class _NavItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
+          duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
           margin: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
-            color: selected
-                ? colors.primary.withValues(alpha: 0.13)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(15),
-            border: selected
-                ? Border.all(
-                    color: colors.primary.withValues(alpha: 0.24),
-                    width: 1,
+            gradient: selected
+                ? const LinearGradient(
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                    colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
                   )
+                : null,
+            color: selected
+                ? null
+                : (isDark
+                      ? Colors.white.withValues(alpha: 0.03)
+                      : Colors.transparent),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: colors.primary.withValues(alpha: 0.35),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
                 : null,
           ),
           child: Column(

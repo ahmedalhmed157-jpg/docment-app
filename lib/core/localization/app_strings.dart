@@ -37,6 +37,7 @@ class AppStrings {
   String get quickActions => _t('إجراءات سريعة', 'Quick actions');
   String get scanWithCamera => _t('مسح بالكاميرا', 'Camera scan');
   String get importImage => _t('استيراد صورة', 'Import image');
+  String get myDocuments => _t('مستنداتي', 'My documents');
   String get openDocument => _t('فتح مستند', 'Open document');
   String get documentReader => _t('قارئ المستندات', 'Document reader');
   String get viewAll => _t('عرض الكل', 'View all');
