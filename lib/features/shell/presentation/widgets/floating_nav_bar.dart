@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
 
-/// A compact, low-cost navigation surface. The glass effect comes from a
-/// lightly tinted surface and a fine border instead of backdrop filtering.
+/// Compact bottom navigation with a clear selected state.
 class FloatingNavBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelected;
@@ -19,18 +18,26 @@ class FloatingNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.strings;
     final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Container(
-          height: 70,
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          height: 72,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            color: colors.surface.withValues(alpha: 0.96),
-            borderRadius: BorderRadius.circular(22),
+            color: isDark ? colors.surface : colors.surface,
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: colors.border, width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.08),
+                blurRadius: 24,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
           child: Row(
             children: [
@@ -44,7 +51,7 @@ class FloatingNavBar extends StatelessWidget {
               ),
               Expanded(
                 child: _NavItem(
-                  icon: Icons.collections_bookmark_rounded,
+                  icon: Icons.folder_copy_rounded,
                   label: strings.library,
                   selected: index == 1,
                   onTap: () => onSelected(1),
@@ -52,7 +59,7 @@ class FloatingNavBar extends StatelessWidget {
               ),
               Expanded(
                 child: _NavItem(
-                  icon: Icons.history_rounded,
+                  icon: Icons.schedule_rounded,
                   label: strings.history,
                   selected: index == 2,
                   onTap: () => onSelected(2),
@@ -92,7 +99,7 @@ class _NavItem extends StatelessWidget {
     final colors = context.colors;
     final tone = selected ? colors.primary : colors.textSecondary;
     final labelSize = MediaQuery.textScalerOf(context)
-        .scale(9)
+        .scale(10)
         .clamp(9.0, 12.0);
 
     return Semantics(
@@ -101,9 +108,9 @@ class _NavItem extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
+          duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
           margin: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
           decoration: BoxDecoration(
@@ -127,7 +134,7 @@ class _NavItem extends StatelessWidget {
                 label: label,
                 size: labelSize,
                 color: tone,
-                weight: selected ? FontWeight.w700 : FontWeight.w500,
+                weight: selected ? FontWeight.w800 : FontWeight.w500,
               ),
             ],
           ),

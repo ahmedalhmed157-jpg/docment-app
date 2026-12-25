@@ -26,8 +26,8 @@ class AppPageHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GradientIcon(icon: icon, size: 44, iconSize: 22),
-        const SizedBox(width: 12),
+        GradientIcon(icon: icon, size: 48, iconSize: 24),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,10 +36,10 @@ class AppPageHeader extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: colors.textPrimary,
-                  fontSize: 21,
+                  fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  height: 1.25,
-                  letterSpacing: -0.3,
+                  height: 1.2,
+                  letterSpacing: -0.5,
                 ),
               ),
               const SizedBox(height: 4),
@@ -47,8 +47,8 @@ class AppPageHeader extends StatelessWidget {
                 subtitle,
                 style: TextStyle(
                   color: colors.textSecondary,
-                  fontSize: 12.5,
-                  height: 1.45,
+                  fontSize: 13,
+                  height: 1.5,
                 ),
               ),
             ],
@@ -84,9 +84,9 @@ class SectionHeader extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: colors.textPrimary,
-              fontSize: 15.5,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.1,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.2,
             ),
           ),
         ),
@@ -237,19 +237,14 @@ class GradientIcon extends StatelessWidget {
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final start = colorsOverride?.first ?? colors.primary;
-    final end = colorsOverride?.last ?? colors.secondary;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.3),
-        gradient: LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [start.withValues(alpha: 0.2), end.withValues(alpha: 0.1)],
-        ),
+        borderRadius: BorderRadius.circular(size * 0.32),
+        color: start.withValues(alpha: isDark ? 0.14 : 0.10),
         border: Border.all(
-          color: colors.border.withValues(alpha: isDark ? 0.95 : 0.85),
+          color: start.withValues(alpha: isDark ? 0.28 : 0.18),
         ),
       ),
       child: Icon(icon, size: iconSize, color: start),

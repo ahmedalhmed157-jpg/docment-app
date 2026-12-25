@@ -6,8 +6,7 @@ import 'core/localization/app_strings.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_logo.dart';
 
-/// Three-second brand intro that animates from “DocumentApp” to “OCR” with a
-/// scanning line before opening the main shell.
+/// Three-second brand intro with a calm scan animation.
 class SplashScreen extends StatefulWidget {
   final Widget nextPage;
 
@@ -31,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _scanController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 1600),
     )..repeat(reverse: true);
 
     _progressController = AnimationController(
@@ -77,95 +76,77 @@ class _SplashScreenState extends State<SplashScreen>
     final colors = context.colors;
     final strings = context.strings;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final onPrimary = Theme.of(context).colorScheme.onPrimary;
-    final backdrop = LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: isDark
-          ? <Color>[colors.surface, colors.background, colors.background]
-          : <Color>[Colors.white, colors.background, colors.surface],
-    );
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SafeArea(
-        child: SizedBox.expand(
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(gradient: backdrop),
-                ),
-              ),
-              Positioned(
-                top: -40,
-                right: -20,
-                child: _Bubble(
-                  size: 140,
-                  color: colors.primary.withValues(alpha: isDark ? 0.09 : 0.07),
-                ),
-              ),
-              Positioned(
-                top: 120,
-                left: -30,
-                child: _Bubble(
-                  size: 110,
-                  color: colors.secondary.withValues(
-                    alpha: isDark ? 0.08 : 0.06,
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 120,
-                right: 20,
-                child: _Bubble(
-                  size: 90,
-                  color: colors.secondary.withValues(
-                    alpha: isDark ? 0.08 : 0.06,
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                child: Column(
-                  children: [
-                    const Spacer(flex: 3),
-                    Stack(
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: isDark
+                ? <Color>[
+                    const Color(0xFF142321),
+                    colors.background,
+                    const Color(0xFF0D1514),
+                  ]
+                : <Color>[
+                    const Color(0xFFFAFDFC),
+                    colors.background,
+                    const Color(0xFFEAF2EF),
+                  ],
+          ),
+        ),
+        child: SafeArea(
+          child: SizedBox.expand(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 28),
+              child: Column(
+                children: [
+                  const Spacer(flex: 3),
+                  Container(
+                    width: 170,
+                    height: 170,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.primary.withValues(
+                        alpha: isDark ? 0.08 : 0.06,
+                      ),
+                      border: Border.all(
+                        color: colors.primary.withValues(alpha: 0.18),
+                      ),
+                    ),
+                    child: Stack(
                       alignment: Alignment.center,
                       children: [
                         Container(
-                          width: 132,
-                          height: 132,
+                          width: 126,
+                          height: 126,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withValues(
-                              alpha: isDark ? 0.10 : 0.30,
+                            color: colors.surface.withValues(
+                              alpha: isDark ? 0.55 : 0.9,
                             ),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.35),
-                              width: 2,
-                            ),
+                            border: Border.all(color: colors.border),
                           ),
                         ),
-                        const AppLogo(size: 104),
+                        const AppLogo(size: 96),
                         AnimatedBuilder(
                           animation: _scanController,
                           builder: (context, _) {
                             return Positioned(
-                              top: 24 + (_scanController.value * 56),
+                              top: 42 + (_scanController.value * 70),
                               child: Container(
-                                width: 74,
-                                height: 5,
+                                width: 86,
+                                height: 3,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  gradient: LinearGradient(
-                                    colors: [colors.primary, colors.secondary],
-                                  ),
+                                  borderRadius: BorderRadius.circular(99),
+                                  color: colors.primary.withValues(alpha: 0.9),
                                   boxShadow: [
                                     BoxShadow(
                                       color: colors.primary.withValues(
-                                        alpha: 0.22,
+                                        alpha: 0.28,
                                       ),
-                                      blurRadius: 4,
+                                      blurRadius: 10,
                                     ),
                                   ],
                                 ),
@@ -175,151 +156,120 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ],
                     ),
-                    const SizedBox(height: 30),
-                    SizedBox(
-                      height: 100,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 420),
-                        transitionBuilder: (child, animation) {
-                          return FadeTransition(
-                            opacity: animation,
-                            child: ScaleTransition(
-                              scale: Tween<double>(
-                                begin: 0.92,
-                                end: 1,
-                              ).animate(animation),
-                              child: child,
-                            ),
-                          );
-                        },
-                        child: _showOcr
-                            ? Column(
-                                key: const ValueKey<String>('ocr'),
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 18,
-                                      vertical: 8,
+                  ),
+                  const SizedBox(height: 34),
+                  SizedBox(
+                    height: 100,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 380),
+                      transitionBuilder: (child, animation) {
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, 0.08),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: _showOcr
+                          ? Column(
+                              key: const ValueKey<String>('ocr'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 22,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.primary.withValues(
+                                      alpha: 0.12,
                                     ),
-                                    decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                      color: colors.primary.withValues(
+                                        alpha: 0.28,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'OCR',
+                                    style: TextStyle(
                                       color: colors.primary,
-                                      borderRadius: BorderRadius.circular(18),
-                                      border: Border.all(
-                                        color: Colors.white.withValues(
-                                          alpha: 0.35,
-                                        ),
-                                        width: 2,
-                                      ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.18,
-                                          ),
-                                          blurRadius: 0,
-                                          offset: const Offset(0, 4),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.auto_awesome_rounded,
-                                          color: onPrimary,
-                                          size: 24,
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          'OCR',
-                                          style: TextStyle(
-                                            color: onPrimary,
-                                            fontSize: 30,
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: 3,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    strings.tagline,
-                                    style: TextStyle(
-                                      color: colors.textPrimary,
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                key: const ValueKey<String>('brand'),
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    strings.appName,
-                                    textDirection: TextDirection.ltr,
-                                    style: TextStyle(
-                                      color: colors.textPrimary,
-                                      fontSize: 38,
+                                      fontSize: 30,
                                       fontWeight: FontWeight.w900,
-                                      letterSpacing: 1.2,
+                                      letterSpacing: 4,
                                     ),
                                   ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    strings.tagline,
-                                    style: TextStyle(
-                                      color: colors.textPrimary.withValues(
-                                        alpha: 0.85,
-                                      ),
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  strings.tagline,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: colors.textSecondary,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.5,
                                   ),
-                                ],
-                              ),
-                      ),
+                                ),
+                              ],
+                            )
+                          : Column(
+                              key: const ValueKey<String>('brand'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  strings.appName,
+                                  textDirection: TextDirection.ltr,
+                                  style: TextStyle(
+                                    color: colors.textPrimary,
+                                    fontSize: 38,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: -0.8,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  strings.tagline,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: colors.textSecondary,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
                     ),
-                    const Spacer(flex: 4),
-                    _SplashProgress(
-                      progress: _progressController,
-                      colors: colors,
-                      label: strings.loading,
+                  ),
+                  const Spacer(flex: 4),
+                  _SplashProgress(
+                    progress: _progressController,
+                    colors: colors,
+                    label: strings.loading,
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    strings.madeBy,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.2,
                     ),
-                    const SizedBox(height: 22),
-                    Text(
-                      strings.madeBy,
-                      style: TextStyle(
-                        color: colors.textPrimary.withValues(alpha: 0.8),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 26),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Bubble extends StatelessWidget {
-  final double size;
-  final Color color;
-  const _Bubble({required this.size, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }
@@ -328,7 +278,6 @@ class _SplashProgress extends StatelessWidget {
   final Animation<double> progress;
   final AppColors colors;
   final String label;
-
   const _SplashProgress({
     required this.progress,
     required this.colors,
@@ -341,56 +290,44 @@ class _SplashProgress extends StatelessWidget {
       animation: progress,
       builder: (context, _) {
         final value = Curves.easeInOutCubic.transform(progress.value);
-        return Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: colors.textPrimary,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '${(value * 100).round()}%',
-                  style: TextStyle(
-                    color: colors.textPrimary,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Container(
-              width: 180,
-              height: 12,
-              padding: const EdgeInsets.all(2),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FractionallySizedBox(
-                  widthFactor: value.clamp(0.08, 1.0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      gradient: LinearGradient(
-                        colors: [colors.primary, colors.secondary],
+        return SizedBox(
+          width: 220,
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        color: colors.textSecondary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
+                  Text(
+                    '${(value * 100).round()}%',
+                    style: TextStyle(
+                      color: colors.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: LinearProgressIndicator(
+                  minHeight: 6,
+                  value: value,
+                  backgroundColor: colors.border.withValues(alpha: 0.7),
+                  valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

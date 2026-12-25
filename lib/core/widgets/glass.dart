@@ -11,12 +11,33 @@ class GlassBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(color: context.colors.background, child: child);
+    final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.background,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: isDark
+              ? <Color>[
+                  colors.background,
+                  const Color(0xFF121D1B),
+                  colors.background,
+                ]
+              : <Color>[
+                  const Color(0xFFF8FBFA),
+                  colors.background,
+                  const Color(0xFFEDF3F1),
+                ],
+        ),
+      ),
+      child: child,
+    );
   }
 }
 
-/// A lightweight glass-style surface. It uses colour, tint and a fine border;
-/// no backdrop blur or expensive compositing is performed.
+/// A lightweight surface card with a clean border and soft tint.
 class GlassPanel extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -42,20 +63,32 @@ class GlassPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final radiusValue = BorderRadius.circular(radius);
+    final baseColor =
+        color ??
+        (gradient == null
+            ? (isDark ? colors.surfaceElevated : colors.surface)
+            : null);
     final surface = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color:
-            color ??
-            (gradient == null
-                ? colors.surfaceElevated.withValues(alpha: 0.96)
-                : null),
+        color: baseColor,
         gradient: gradient,
         borderRadius: radiusValue,
         border:
             border ??
-            Border.all(color: colors.border.withValues(alpha: 0.92), width: 1),
+            Border.all(
+              color: colors.border.withValues(alpha: isDark ? 0.95 : 1),
+              width: 1,
+            ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.04),
+            blurRadius: isDark ? 18 : 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: child,
     );
@@ -106,7 +139,7 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions,
       automaticallyImplyLeading: automaticallyImplyLeading,
       centerTitle: centerTitle,
-      backgroundColor: context.colors.surface,
+      backgroundColor: context.colors.background,
       foregroundColor: context.colors.textPrimary,
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -127,7 +160,7 @@ class GlassDialogFrame extends StatelessWidget {
     return Dialog(
       backgroundColor: context.colors.surfaceElevated,
       surfaceTintColor: Colors.transparent,
-      elevation: 4,
+      elevation: 8,
       insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: ClipRRect(borderRadius: BorderRadius.circular(24), child: child),
@@ -172,7 +205,7 @@ class GlassDialog extends StatelessWidget {
     final colors = context.colors;
     return GlassDialogFrame(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 20, 22, 12),
+        padding: const EdgeInsets.fromLTRB(22, 22, 22, 14),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -181,7 +214,7 @@ class GlassDialog extends StatelessWidget {
               DefaultTextStyle.merge(
                 style: TextStyle(
                   color: colors.textPrimary,
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
                 child: title!,
@@ -193,8 +226,8 @@ class GlassDialog extends StatelessWidget {
                   child: DefaultTextStyle.merge(
                     style: TextStyle(
                       color: colors.textSecondary,
-                      fontSize: 13.5,
-                      height: 1.5,
+                      fontSize: 14,
+                      height: 1.55,
                     ),
                     child: content!,
                   ),
@@ -202,7 +235,7 @@ class GlassDialog extends StatelessWidget {
               ),
             ],
             if (actions.isNotEmpty) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
               OverflowBar(
                 alignment: MainAxisAlignment.end,
                 overflowAlignment: OverflowBarAlignment.end,
@@ -225,7 +258,7 @@ Future<T?> showGlassDialog<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierColor: Colors.black.withValues(alpha: 0.42),
+    barrierColor: Colors.black.withValues(alpha: 0.45),
     builder: builder,
   );
 }
@@ -241,7 +274,7 @@ Future<T?> showGlassModalBottomSheet<T>({
     isScrollControlled: isScrollControlled,
     showDragHandle: showDragHandle,
     backgroundColor: context.colors.surfaceElevated,
-    barrierColor: Colors.black.withValues(alpha: 0.38),
+    barrierColor: Colors.black.withValues(alpha: 0.42),
     builder: (context) => GlassSheetFrame(child: builder(context)),
   );
 }
