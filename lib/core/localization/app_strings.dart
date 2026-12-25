@@ -10,8 +10,7 @@ class AppStrings {
   String _t(String ar, String en) => isArabic ? ar : en;
 
   String get appName => 'DocumentApp';
-  String get tagline =>
-      _t('إدارة مستنداتك بطريقة أذكى', 'Manage your documents smarter');
+  String get tagline => _t('امسح. استخرج. نظّم.', 'Scan. Extract. Organize.');
   String get madeBy => _t('Made by Ahmed', 'Made by Ahmed');
 
   String get home => _t('الرئيسية', 'Home');

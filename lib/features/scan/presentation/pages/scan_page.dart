@@ -10,6 +10,7 @@ import '../../../../core/notifications/app_notification_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/common.dart';
+import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/cycling_brand_word.dart';
 import '../../../document_history/data/document_history_service.dart';
 import '../../../document_history/data/saved_ocr_document.dart';
@@ -494,11 +495,7 @@ class _ScanPageState extends State<ScanPage> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const GradientIcon(
-                            icon: Icons.document_scanner_rounded,
-                            size: 44,
-                            iconSize: 22,
-                          ),
+                          const AppLogo(size: 46),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -524,6 +521,10 @@ class _ScanPageState extends State<ScanPage> {
                                 ),
                               ],
                             ),
+                          ),
+                          const SizedBox(width: 8),
+                          _HeaderSettingsButton(
+                            onTap: () => widget.onNavigate(3),
                           ),
                         ],
                       ),
@@ -635,6 +636,11 @@ class _ScanPageState extends State<ScanPage> {
                             child: _QuickActionCard(
                               icon: Icons.folder_rounded,
                               label: strings.myDocuments,
+                              gradient: const LinearGradient(
+                                begin: Alignment.topRight,
+                                end: Alignment.bottomLeft,
+                                colors: [Color(0xFFF97316), Color(0xFFEF4444)],
+                              ),
                               onTap: () => widget.onNavigate(1),
                             ),
                           ),
@@ -740,6 +746,7 @@ class _ScanPageState extends State<ScanPage> {
                       ),
                       SectionHeader(
                         title: strings.recentDocuments,
+                        icon: Icons.history_rounded,
                         actionLabel: strings.viewAll,
                         onAction: () => widget.onNavigate(2),
                       ),
@@ -1242,13 +1249,20 @@ class _QuickActionCard extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
+  final Gradient? gradient;
 
-  const _QuickActionCard({required this.icon, required this.label, this.onTap});
+  const _QuickActionCard({
+    required this.icon,
+    required this.label,
+    this.onTap,
+    this.gradient,
+  });
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final onColor = gradient != null ? Colors.white : colors.textPrimary;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -1257,12 +1271,17 @@ class _QuickActionCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
           decoration: BoxDecoration(
-            color: isDark ? colors.surfaceElevated : colors.surface,
+            gradient: gradient,
+            color: gradient != null
+                ? null
+                : (isDark ? colors.surfaceElevated : colors.surface),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: colors.border),
+            border: gradient != null ? null : Border.all(color: colors.border),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.05),
+                color: gradient != null
+                    ? gradient!.colors.last.withValues(alpha: 0.35)
+                    : Colors.black.withValues(alpha: isDark ? 0.18 : 0.05),
                 blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
@@ -1270,7 +1289,17 @@ class _QuickActionCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              GradientIcon(icon: icon, size: 40, iconSize: 20),
+              gradient != null
+                  ? Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Icon(icon, size: 20, color: Colors.white),
+                    )
+                  : GradientIcon(icon: icon, size: 40, iconSize: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -1278,7 +1307,7 @@ class _QuickActionCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: colors.textPrimary,
+                    color: onColor,
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     height: 1.3,
@@ -1287,10 +1316,41 @@ class _QuickActionCard extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right_rounded,
-                color: colors.textSecondary,
+                color: gradient != null
+                    ? Colors.white.withValues(alpha: 0.9)
+                    : colors.textSecondary,
                 size: 22,
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Round settings shortcut in the scan header (opens the Account tab).
+class _HeaderSettingsButton extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const _HeaderSettingsButton({this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Material(
+      color: isDark ? colors.surfaceElevated : colors.surface,
+      shape: CircleBorder(side: BorderSide(color: colors.border)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(9),
+          child: Icon(
+            Icons.settings_rounded,
+            size: 22,
+            color: colors.textSecondary,
           ),
         ),
       ),

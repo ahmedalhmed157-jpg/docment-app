@@ -64,12 +64,14 @@ class SectionHeader extends StatelessWidget {
   final String title;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final IconData? icon;
 
   const SectionHeader({
     super.key,
     required this.title,
     this.actionLabel,
     this.onAction,
+    this.icon,
   });
 
   @override
@@ -77,6 +79,17 @@ class SectionHeader extends StatelessWidget {
     final colors = context.colors;
     return Row(
       children: [
+        if (icon != null) ...[
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: colors.primary.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Icon(icon, size: 17, color: colors.primary),
+          ),
+          const SizedBox(width: 9),
+        ],
         Expanded(
           child: Text(
             title,
