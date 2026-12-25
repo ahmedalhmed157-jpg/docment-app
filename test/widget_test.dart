@@ -44,7 +44,7 @@ OcrViewModel _fakeViewModel({bool shouldThrowError = false}) {
 }
 
 void main() {
-  testWidgets('Splash animates from DocumentApp to OCR then opens the shell', (
+  testWidgets('Splash shows the brand then opens the shell', (
     WidgetTester tester,
   ) async {
     final viewModel = _fakeViewModel();
@@ -72,7 +72,8 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 1300));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('OCR'), findsOneWidget);
+    expect(find.text('DocumentApp'), findsOneWidget);
+    expect(find.text('OCR'), findsNothing);
     expect(
       find.text('0%'),
       findsNothing,
@@ -91,7 +92,7 @@ void main() {
       find.byWidgetPredicate(
         (widget) =>
             widget is Text &&
-            const <String>['DocumentApp', 'OCR', 'SCAN'].contains(widget.data),
+            const <String>['DocumentApp', 'SCAN'].contains(widget.data),
       ),
       findsOneWidget,
       reason:

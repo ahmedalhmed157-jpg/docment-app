@@ -18,11 +18,9 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
-  Timer? _wordTimer;
   Timer? _navigationTimer;
   late final AnimationController _scanController;
   late final AnimationController _progressController;
-  bool _showOcr = false;
 
   @override
   void initState() {
@@ -37,10 +35,6 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
       duration: const Duration(seconds: 3),
     )..forward();
-
-    _wordTimer = Timer(const Duration(milliseconds: 1200), () {
-      if (mounted) setState(() => _showOcr = true);
-    });
 
     _navigationTimer = Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
@@ -64,7 +58,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    _wordTimer?.cancel();
     _navigationTimer?.cancel();
     _scanController.dispose();
     _progressController.dispose();
@@ -160,91 +153,31 @@ class _SplashScreenState extends State<SplashScreen>
                   const SizedBox(height: 34),
                   SizedBox(
                     height: 100,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 380),
-                      transitionBuilder: (child, animation) {
-                        return FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0, 0.08),
-                              end: Offset.zero,
-                            ).animate(animation),
-                            child: child,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          strings.appName,
+                          textDirection: TextDirection.ltr,
+                          style: TextStyle(
+                            color: colors.textPrimary,
+                            fontSize: 38,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -0.8,
                           ),
-                        );
-                      },
-                      child: _showOcr
-                          ? Column(
-                              key: const ValueKey<String>('ocr'),
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 22,
-                                    vertical: 10,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: colors.primary.withValues(
-                                      alpha: 0.12,
-                                    ),
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(
-                                      color: colors.primary.withValues(
-                                        alpha: 0.28,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Text(
-                                    'OCR',
-                                    style: TextStyle(
-                                      color: colors.primary,
-                                      fontSize: 30,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 4,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Text(
-                                  strings.tagline,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: colors.textSecondary,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    height: 1.5,
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Column(
-                              key: const ValueKey<String>('brand'),
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  strings.appName,
-                                  textDirection: TextDirection.ltr,
-                                  style: TextStyle(
-                                    color: colors.textPrimary,
-                                    fontSize: 38,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -0.8,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  strings.tagline,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: colors.textSecondary,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    height: 1.5,
-                                  ),
-                                ),
-                              ],
-                            ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          strings.tagline,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: colors.textSecondary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            height: 1.5,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const Spacer(flex: 4),

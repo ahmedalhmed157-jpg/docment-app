@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-/// Rotates the brand word the same way the splash title does: DocumentApp → OCR →
-/// SCAN, with a soft cross-fade and scale between words.
+/// Rotates the brand word between DocumentApp and SCAN with a soft cross-fade
+/// and scale between words.
 class CyclingBrandWord extends StatefulWidget {
   final TextStyle? style;
   final Duration interval;
@@ -13,7 +13,7 @@ class CyclingBrandWord extends StatefulWidget {
     super.key,
     this.style,
     this.interval = const Duration(seconds: 2),
-    this.words = const <String>['DocumentApp', 'OCR', 'SCAN'],
+    this.words = const <String>['DocumentApp', 'SCAN'],
   });
 
   @override
