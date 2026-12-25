@@ -677,7 +677,7 @@ class _ScanPageState extends State<ScanPage> {
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
-                                  child: OutlinedButton.icon(
+                                  child: FilledButton.icon(
                                     onPressed: widget.viewModel.state.isLoading
                                         ? null
                                         : _showOcrSheet,
@@ -686,7 +686,9 @@ class _ScanPageState extends State<ScanPage> {
                                       size: 19,
                                     ),
                                     label: Text(strings.ocrSectionTitle),
-                                    style: OutlinedButton.styleFrom(
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: colors.secondary,
+                                      foregroundColor: Colors.white,
                                       minimumSize: const Size(0, 50),
                                       textStyle: const TextStyle(
                                         fontSize: 12.5,

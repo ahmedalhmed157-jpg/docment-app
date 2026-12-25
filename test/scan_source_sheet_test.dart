@@ -76,7 +76,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.widgetWithText(OutlinedButton, strings.ocrSectionTitle),
+        find.widgetWithText(FilledButton, strings.ocrSectionTitle),
         findsOneWidget,
       );
 
@@ -108,7 +108,7 @@ void main() {
 
       // OCR button opens only text OCR sources.
       await tester.tap(
-        find.widgetWithText(OutlinedButton, strings.ocrSectionTitle),
+        find.widgetWithText(FilledButton, strings.ocrSectionTitle),
       );
       await tester.pumpAndSettle();
       expect(find.text(strings.ocrSectionTitle), findsNWidgets(2));
