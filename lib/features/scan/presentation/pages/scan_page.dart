@@ -31,6 +31,10 @@ import '../../../finance/presentation/widgets/financial_summary_card.dart';
 import '../../../finance/presentation/widgets/smart_dashboard_card.dart';
 import '../../../finance/receipt_ledger.dart';
 import '../../../finance/reminder.dart';
+import '../../../settings/presentation/pages/settings_page.dart';
+
+import 'package:url_launcher/url_launcher.dart';
+
 import '../../../ocr_scanner/domain/entities/image_source_type.dart';
 import '../../../ocr_scanner/presentation/viewmodels/ocr_state.dart';
 import '../../../ocr_scanner/presentation/viewmodels/ocr_viewmodel.dart';
@@ -239,6 +243,22 @@ class _ScanPageState extends State<ScanPage> {
   void _openDuplicates() => _pushSmartPage(const DuplicatesPage());
 
   void _openComparison() => _pushSmartPage(const ImageComparisonPage());
+
+  void _openSettings() {
+    Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute<void>(builder: (_) => const SettingsPage()));
+  }
+
+  Future<void> _openDownloadPage() async {
+    final uri = Uri.tryParse(AppConfig.appDownloadUrl);
+    if (uri == null) return;
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!mounted) return;
+    if (!ok) {
+      AppSnack.show(context, context.strings.loadFailed, error: true);
+    }
+  }
 
   Future<void> _openDuplicate(String documentId) async {
     final document = await const DocumentHistoryService().getDocument(
@@ -523,9 +543,11 @@ class _ScanPageState extends State<ScanPage> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          _HeaderSettingsButton(
-                            onTap: () => widget.onNavigate(3),
-                          ),
+                          _HeaderSettingsButton(onTap: _openSettings),
+                          if (kIsWeb) ...[
+                            const SizedBox(width: 8),
+                            _HeaderDownloadButton(onTap: _openDownloadPage),
+                          ],
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -1188,7 +1210,7 @@ class _ScanActionCard extends StatelessWidget {
   }
 }
 
-/// Round settings shortcut in the scan header (opens the Account tab).
+/// Round settings shortcut in the scan header (opens Settings).
 class _HeaderSettingsButton extends StatelessWidget {
   final VoidCallback? onTap;
 
@@ -1212,6 +1234,28 @@ class _HeaderSettingsButton extends StatelessWidget {
             color: colors.textSecondary,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Download-app shortcut shown on web (top corner), per product request.
+class _HeaderDownloadButton extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const _HeaderDownloadButton({this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    return FilledButton.icon(
+      onPressed: onTap,
+      icon: const Icon(Icons.download_rounded, size: 18),
+      label: Text(strings.downloadApp, maxLines: 1),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, 40),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
       ),
     );
   }

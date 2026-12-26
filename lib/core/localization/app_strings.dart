@@ -225,7 +225,17 @@ class AppStrings {
   String get trashedFiles => _t('ملفات محذوفة', 'Deleted files');
   String get open => _t('فتح', 'Open');
 
-  String get accountTitle => _t('الحساب والإعدادات', 'Account & settings');
+  String get accountTitle => _t('الحساب', 'Account');
+  String get accountSection => _t('الحساب', 'Account');
+  String get accountSubtitle =>
+      _t('ملفك الشخصي ومعلوماتك', 'Your profile and info');
+  String get settingsTitle => _t('الإعدادات', 'Settings');
+  String get settingsSubtitle =>
+      _t('اللغة والمظهر والتطبيق', 'Language, appearance, and app');
+  String get settingsMovedHint => _t(
+    'اللغة والمظهر والتحديثات موجودة في صفحة الإعدادات (زر الترس في الأعلى).',
+    'Language, theme, and updates are in Settings (the gear in the top bar).',
+  );
   String get editName => _t('تعديل الاسم', 'Edit name');
   String get displayName => _t('الاسم الظاهر', 'Display name');
   String get language => _t('اللغة', 'Language');
@@ -252,7 +262,7 @@ class AppStrings {
     'الإصدار الجديد $latest متاح (الإصدار الحالي $current).',
     'Version $latest is available (current: $current).',
   );
-  String get updateNow => _t('تحديث الآن', 'Update now');
+  String get updateNow => _t('تحديث', 'Update');
   String get upToDate => _t('التطبيق محدّث', 'App is up to date');
   String get updateCheckFailed =>
       _t('تعذر التحقق من التحديثات', 'Could not check for updates');
@@ -348,10 +358,6 @@ class AppStrings {
   String get deleteDocumentConfirm => _t(
     'راح ينتقل المستند إلى المهملات، وتكدر تسترجعه بعدين.',
     'The document will move to Trash and can be restored later.',
-  );
-  String get accountSubtitle => _t(
-    'صورة، اسم، لغة، وضع، وكل شي يخصك.',
-    'Photo, name, language, theme, and everything about you.',
   );
   String get nameUpdated => _t('تم تحديث الاسم', 'Name updated');
   String get photoUpdated => _t('تم تحديث الصورة', 'Photo updated');
