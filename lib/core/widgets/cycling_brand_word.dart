@@ -60,23 +60,51 @@ class _CyclingBrandWordState extends State<CyclingBrandWord>
 
   @override
   Widget build(BuildContext context) {
-    final effectiveStyle =
-        widget.style ??
-        Theme.of(context).textTheme.titleMedium ??
-        const TextStyle();
-    final maxWidth = _maxWordWidth(widget.words, effectiveStyle);
+    // [Text] merges its style with the inherited [DefaultTextStyle] (which
+    // carries the app font family), so the measurement used to size the wipe
+    // box has to merge the same way or the word gets clipped/ellipsized.
+    final inheritedStyle = DefaultTextStyle.of(context).style;
+    final effectiveStyle = inheritedStyle.merge(
+      widget.style ??
+          Theme.of(context).textTheme.titleMedium ??
+          const TextStyle(),
+    );
+    final textScaler = MediaQuery.textScalerOf(context);
+    final maxWidth = _maxWordWidth(widget.words, effectiveStyle, textScaler);
     final height = (effectiveStyle.fontSize ?? 16) * 1.6;
 
-    Widget word(String text) => Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        text,
-        textDirection: TextDirection.ltr,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: effectiveStyle,
-      ),
-    );
+    Widget word(String text, Color accent) {
+      final base = effectiveStyle;
+      final InlineSpan span;
+      if (text.length > 3 && text.endsWith('App')) {
+        // Brand lock-up: "Document" in the text colour, "App" in emerald.
+        span = TextSpan(
+          children: [
+            TextSpan(text: text.substring(0, text.length - 3), style: base),
+            TextSpan(
+              text: 'App',
+              style: base.copyWith(color: accent),
+            ),
+          ],
+        );
+      } else if (text == 'SCAN') {
+        span = TextSpan(
+          text: text,
+          style: base.copyWith(color: accent),
+        );
+      } else {
+        span = TextSpan(text: text, style: base);
+      }
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: Text.rich(
+          span,
+          textDirection: TextDirection.ltr,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
 
     return AnimatedBuilder(
       animation: _controller,
@@ -93,11 +121,11 @@ class _CyclingBrandWordState extends State<CyclingBrandWord>
               if (isWiping) ...[
                 ClipRect(
                   clipper: _WipeClipper(progress: progress, incoming: false),
-                  child: word(widget.words[_previousIndex]),
+                  child: word(widget.words[_previousIndex], colors.primary),
                 ),
                 ClipRect(
                   clipper: _WipeClipper(progress: progress, incoming: true),
-                  child: word(widget.words[_index]),
+                  child: word(widget.words[_index], colors.primary),
                 ),
                 Positioned(
                   left: progress * maxWidth - 1.5,
@@ -112,7 +140,7 @@ class _CyclingBrandWordState extends State<CyclingBrandWord>
                   ),
                 ),
               ] else
-                word(widget.words[_index]),
+                word(widget.words[_index], colors.primary),
             ],
           ),
         );
@@ -120,18 +148,25 @@ class _CyclingBrandWordState extends State<CyclingBrandWord>
     );
   }
 
-  static double _maxWordWidth(List<String> words, TextStyle style) {
+  static double _maxWordWidth(
+    List<String> words,
+    TextStyle style,
+    TextScaler textScaler,
+  ) {
     var max = 0.0;
     for (final text in words) {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
         textDirection: TextDirection.ltr,
         maxLines: 1,
+        textScaler: textScaler,
       )..layout();
       max = math.max(max, painter.width);
       painter.dispose();
     }
-    return max;
+    // A hair of slack keeps rounding between measurement and layout from
+    // triggering an ellipsis on the longest word.
+    return max + 2;
   }
 }
 

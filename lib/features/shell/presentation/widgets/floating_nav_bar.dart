@@ -122,7 +122,7 @@ class _NavItem extends StatelessWidget {
                 ? const LinearGradient(
                     begin: Alignment.topRight,
                     end: Alignment.bottomLeft,
-                    colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+                    colors: [Color(0xFF2BE06A), Color(0xFF12A85A)],
                   )
                 : null,
             color: selected

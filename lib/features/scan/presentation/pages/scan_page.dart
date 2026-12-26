@@ -540,174 +540,49 @@ class _ScanPageState extends State<ScanPage> {
                             ? colors.primary
                             : colors.warning,
                       ),
-                      const SizedBox(height: 20),
-                      // Hero: large circular scan button like the reference design.
-                      Center(
-                        child: FilledButton(
-                          onPressed: isOcrLoading
-                              ? null
-                              : (kIsWeb
-                                    ? _showReceiptSheet
-                                    : _showScannerSheet),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            foregroundColor: Colors.white,
-                            padding: EdgeInsets.zero,
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            elevation: 0,
-                            shadowColor: Colors.transparent,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 148,
-                                height: 148,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: const SweepGradient(
-                                    startAngle: -math.pi / 2,
-                                    colors: [
-                                      Color(0xFFFF8A3D),
-                                      Color(0xFFEC4899),
-                                      Color(0xFF8B5CF6),
-                                      Color(0xFFEC4899),
-                                      Color(0xFFFF8A3D),
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: colors.primary.withValues(
-                                        alpha: 0.40,
-                                      ),
-                                      blurRadius: 36,
-                                      spreadRadius: 4,
-                                    ),
-                                  ],
-                                ),
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.document_scanner_rounded,
-                                    size: 58,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    strings.scanAction,
-                                    style: TextStyle(
-                                      color: colors.textPrimary,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 2),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    size: 24,
-                                    color: colors.textPrimary,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      // Quick actions: import an image or open the library.
+                      const SizedBox(height: 18),
+                      // Three scan actions laid out like the reference design.
                       Row(
                         children: [
                           Expanded(
-                            child: _QuickActionCard(
-                              icon: Icons.image_rounded,
-                              label: strings.importImage,
-                              onTap: isOcrLoading
+                            child: _ScanActionCard(
+                              icon: Icons.receipt_long_rounded,
+                              label: strings.receiptScannerAction,
+                              onPressed: isOcrLoading
                                   ? null
-                                  : () => _runOcr(ImageSourceType.gallery),
+                                  : _showReceiptSheet,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: 10),
                           Expanded(
-                            child: _QuickActionCard(
-                              icon: Icons.folder_rounded,
-                              label: strings.myDocuments,
-                              gradient: const LinearGradient(
-                                begin: Alignment.topRight,
-                                end: Alignment.bottomLeft,
-                                colors: [Color(0xFFF97316), Color(0xFFEF4444)],
-                              ),
-                              onTap: () => widget.onNavigate(1),
+                            child: _ScanActionCard(
+                              icon: Icons.text_snippet_rounded,
+                              label: strings.ocrSectionTitle,
+                              onPressed: isOcrLoading ? null : _showOcrSheet,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _ScanActionCard(
+                              icon: Icons.document_scanner_rounded,
+                              label: strings.scanAction,
+                              onPressed: isOcrLoading
+                                  ? null
+                                  : (kIsWeb
+                                        ? _showReceiptSheet
+                                        : _showScannerSheet),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 14),
-                      SurfaceCard(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (kIsWeb) ...[
-                              InfoBanner(
-                                icon: Icons.info_outline_rounded,
-                                text: strings.scanWebUnavailable,
-                                color: colors.warning,
-                              ),
-                              const SizedBox(height: 12),
-                            ],
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: FilledButton.tonalIcon(
-                                    onPressed: widget.viewModel.state.isLoading
-                                        ? null
-                                        : _showReceiptSheet,
-                                    icon: const Icon(
-                                      Icons.receipt_long_rounded,
-                                      size: 19,
-                                    ),
-                                    label: Text(strings.receiptScannerAction),
-                                    style: FilledButton.styleFrom(
-                                      minimumSize: const Size(0, 50),
-                                      textStyle: const TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: FilledButton.icon(
-                                    onPressed: widget.viewModel.state.isLoading
-                                        ? null
-                                        : _showOcrSheet,
-                                    icon: const Icon(
-                                      Icons.text_snippet_rounded,
-                                      size: 19,
-                                    ),
-                                    label: Text(strings.ocrSectionTitle),
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: colors.secondary,
-                                      foregroundColor: Colors.white,
-                                      minimumSize: const Size(0, 50),
-                                      textStyle: const TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
+                      if (kIsWeb) ...[
+                        const SizedBox(height: 14),
+                        InfoBanner(
+                          icon: Icons.info_outline_rounded,
+                          text: strings.scanWebUnavailable,
+                          color: colors.warning,
                         ),
-                      ),
+                      ],
                       const SizedBox(height: 18),
                       SmartDashboardCard(
                         ledger: ledger,
@@ -1244,86 +1119,70 @@ class _DocumentMagnifier extends StatelessWidget {
   }
 }
 
-/// A compact shortcut card used on the scan home (import image / library).
-class _QuickActionCard extends StatelessWidget {
+/// A framed scan action card: icon, two-line label and a green underline,
+/// matching the reference home screen.
+class _ScanActionCard extends StatelessWidget {
   final IconData icon;
   final String label;
-  final VoidCallback? onTap;
-  final Gradient? gradient;
+  final VoidCallback? onPressed;
 
-  const _QuickActionCard({
+  const _ScanActionCard({
     required this.icon,
     required this.label,
-    this.onTap,
-    this.gradient,
+    this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final onColor = gradient != null ? Colors.white : colors.textPrimary;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-          decoration: BoxDecoration(
-            gradient: gradient,
-            color: gradient != null
-                ? null
-                : (isDark ? colors.surfaceElevated : colors.surface),
-            borderRadius: BorderRadius.circular(20),
-            border: gradient != null ? null : Border.all(color: colors.border),
-            boxShadow: [
-              BoxShadow(
-                color: gradient != null
-                    ? gradient!.colors.last.withValues(alpha: 0.35)
-                    : Colors.black.withValues(alpha: isDark ? 0.18 : 0.05),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              gradient != null
-                  ? Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.22),
-                        borderRadius: BorderRadius.circular(13),
-                      ),
-                      child: Icon(icon, size: 20, color: Colors.white),
-                    )
-                  : GradientIcon(icon: icon, size: 40, iconSize: 20),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: onColor,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    height: 1.3,
-                  ),
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: gradient != null
-                    ? Colors.white.withValues(alpha: 0.9)
-                    : colors.textSecondary,
-                size: 22,
-              ),
-            ],
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: isDark
+            ? colors.surfaceElevated
+            : const Color(0xFFE9F7EF),
+        foregroundColor: colors.primary,
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+        minimumSize: const Size(0, 136),
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: isDark
+                ? colors.primary.withValues(alpha: 0.18)
+                : const Color(0xFFCDEEDB),
           ),
         ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 32, color: colors.primary),
+          const SizedBox(height: 10),
+          Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: isDark ? colors.textPrimary : const Color(0xFF0D1A12),
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            width: 26,
+            height: 4,
+            decoration: BoxDecoration(
+              color: colors.primary,
+              borderRadius: BorderRadius.circular(99),
+            ),
+          ),
+        ],
       ),
     );
   }

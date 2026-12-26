@@ -92,7 +92,10 @@ void main() {
       find.byWidgetPredicate(
         (widget) =>
             widget is Text &&
-            const <String>['DocumentApp', 'SCAN'].contains(widget.data),
+            const <String>[
+              'DocumentApp',
+              'SCAN',
+            ].contains(widget.data ?? widget.textSpan?.toPlainText()),
       ),
       findsOneWidget,
       reason:

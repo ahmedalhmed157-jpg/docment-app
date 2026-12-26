@@ -30,34 +30,34 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.border,
   });
 
-  // Deep violet night surfaces with neon magenta and violet accents.
+  // Near-black forest surfaces with vivid emerald accents.
   static const AppColors dark = AppColors(
-    background: Color(0xFF140A2E),
-    surface: Color(0xFF1E1440),
-    surfaceElevated: Color(0xFF271950),
-    primary: Color(0xFFEC4899),
-    secondary: Color(0xFF8B5CF6),
+    background: Color(0xFF0A140F),
+    surface: Color(0xFF111E18),
+    surfaceElevated: Color(0xFF16271F),
+    primary: Color(0xFF2BE06A),
+    secondary: Color(0xFF12A85A),
     success: Color(0xFF34D399),
     warning: Color(0xFFFBBF24),
     danger: Color(0xFFFB7185),
-    textPrimary: Color(0xFFF6F1FE),
-    textSecondary: Color(0xFFB7ABE0),
-    border: Color(0xFF3B2A75),
+    textPrimary: Color(0xFFF1FAF4),
+    textSecondary: Color(0xFF9DB4A7),
+    border: Color(0xFF24382E),
   );
 
-  // Soft lavender canvas with magenta accents for the light theme.
+  // Clean white canvas with soft mint surfaces and emerald accents.
   static const AppColors light = AppColors(
-    background: Color(0xFFF6F1FE),
+    background: Color(0xFFF4FAF6),
     surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFF5EEFE),
-    primary: Color(0xFFDB2777),
-    secondary: Color(0xFF7C3AED),
-    success: Color(0xFF10B981),
+    surfaceElevated: Color(0xFFEDF7F1),
+    primary: Color(0xFF12A150),
+    secondary: Color(0xFF22C55E),
+    success: Color(0xFF16A34A),
     warning: Color(0xFFF59E0B),
     danger: Color(0xFFF43F5E),
-    textPrimary: Color(0xFF1F1233),
-    textSecondary: Color(0xFF6B5B95),
-    border: Color(0xFFE9DFFC),
+    textPrimary: Color(0xFF0D1A12),
+    textSecondary: Color(0xFF5A7266),
+    border: Color(0xFFD8EAE0),
   );
 
   @override
@@ -121,8 +121,8 @@ class AppTheme {
   static const String appFontFamily = 'IBMPlexSansArabic';
 
   // Kept as constants for places that need a colour before a context exists.
-  static const Color primary = Color(0xFFEC4899);
-  static const Color background = Color(0xFF140A2E);
+  static const Color primary = Color(0xFF2BE06A);
+  static const Color background = Color(0xFF0A140F);
 
   static ThemeData get darkTheme => _build(Brightness.dark, AppColors.dark);
   static ThemeData get lightTheme => _build(Brightness.light, AppColors.light);
@@ -159,19 +159,19 @@ class AppTheme {
         primary: colors.primary,
         onPrimary: onPrimary,
         secondary: colors.secondary,
-        onSecondary: isDark ? const Color(0xFF2A1A0A) : Colors.white,
+        onSecondary: isDark ? const Color(0xFF052A15) : Colors.white,
         secondaryContainer: isDark
-            ? const Color(0xFF312359)
-            : const Color(0xFFF3E9FE),
+            ? const Color(0xFF143524)
+            : const Color(0xFFDCF6E7),
         onSecondaryContainer: isDark
-            ? const Color(0xFFE9DEFF)
-            : const Color(0xFF4C1D95),
+            ? const Color(0xFFC9F5DC)
+            : const Color(0xFF0B5A2E),
         primaryContainer: isDark
-            ? const Color(0xFF3B1440)
-            : const Color(0xFFFCE7F3),
+            ? const Color(0xFF123A22)
+            : const Color(0xFFD6F5E3),
         onPrimaryContainer: isDark
-            ? const Color(0xFFFFE4F2)
-            : const Color(0xFF831843),
+            ? const Color(0xFFD9FBE7)
+            : const Color(0xFF075A2C),
         surface: colors.surface,
         onSurfaceVariant: colors.textSecondary,
         surfaceTint: Colors.transparent,
@@ -285,8 +285,8 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: isDark
-            ? const Color(0xFF2A1A55)
-            : const Color(0xFF2B1B4E),
+            ? const Color(0xFF143524)
+            : const Color(0xFF0E3B22),
         contentTextStyle: const TextStyle(color: Colors.white),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

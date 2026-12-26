@@ -1,6 +1,6 @@
 {
-  "version": "1.1.4",
-  "build": 15,
-  "url": "https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.1.4/app-release.apk",
-  "notes": "مطابقة أدق للصورة المرجعية: شعار بأقواس المسح المتدرجة، زر الإعدادات في الترويسة، شعار Scan. Extract. Organize.، بطاقة مستنداتي بتدرج برتقالي/أحمر، وأيقونة ساعة مع آخر المستندات."
+  "version": "1.2.0",
+  "build": 16,
+  "url": "https://github.com/ahmedalhmed157-jpg/docment-releases/releases/download/v1.2.0/app-release.apk",
+  "notes": "الهوية البصرية الجديدة باللون الأخضر: خلفية داكنة وفاتحة مطابقتان للصورة المرجعية، شعار بأقواس المسح، ثلاث بطاقات مسح بخط أخضر سفلي، وتحسين عرض اسم العلامة DocumentApp في الترويسة."
 }
